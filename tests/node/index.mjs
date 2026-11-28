@@ -29,6 +29,8 @@ import "./tests/ToHTMLEntity.mjs";
 import "./tests/lib/BigIntUtils.mjs";
 import "./tests/lib/ChartsProtocolPrototypePollution.mjs";
 import "./tests/ParseQRCode.mjs";
+import "./tests/MQTTPublish.mjs";
+import "./tests/MQTTReceive.mjs";
 
 const testStatus = {
     allTestsPassing: true,

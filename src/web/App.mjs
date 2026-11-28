@@ -222,7 +222,8 @@ class App {
      * to do a real bake.
      *
      * The output will not be modified (hence "silent" bake). This will only actually execute the recipe
-     * if auto-bake is enabled, otherwise it will just wake up the ChefWorker with an empty recipe.
+     * if auto-bake is enabled and it holds no manual bake operation, otherwise it will just wake up the
+     * ChefWorker with an empty recipe.
      */
     silentBake() {
         let recipeConfig = [];
@@ -231,6 +232,11 @@ class App {
             // If auto-bake is not enabled we don't want to actually run the recipe as it may be disabled
             // for a good reason.
             recipeConfig = this.getRecipeConfig();
+        }
+
+        // The side effects of a manual bake operation must only happen when the user bakes
+        if (recipeConfig.some(op => !op.disabled && this.operations[op.op]?.manualBake)) {
+            recipeConfig = [];
         }
 
         this.manager.worker.silentBake(recipeConfig);
